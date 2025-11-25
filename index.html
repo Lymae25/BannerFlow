@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MyNets 2.0 – Incident Communication Flows (Floorcoach)</title>
+<style>
+  :root{--bg:#0f1220;--card:#171a2a;--muted:#9aa3b2;--text:#e7ecf4;--accent:#7dd3fc;--accent2:#a78bfa;--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444}
+  html,body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans";margin:0}
+  .wrap{max-width:1220px;margin:36px auto;padding:0 18px}
+  header{background:linear-gradient(135deg,rgba(125,211,252,.2),rgba(167,139,250,.18));border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:22px 26px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  h1{margin:0 0 6px;font-size:28px}
+  .subtitle{color:var(--muted)}
+  .pill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:12px}
+  section{margin-top:26px}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:18px}
+  h2{font-size:20px;margin:0 0 10px}
+  h3{font-size:15px;margin:12px 0 6px;color:var(--accent)}
+  .grid{display:grid;gap:10px}
+  .grid.cols-5{grid-template-columns:1.2fr repeat(4,1fr)}
+  .cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px}
+  .head{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);font-weight:700;text-align:center}
+  .tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:2px 6px;border-radius:8px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  .legend b{display:inline-block;width:18px;text-align:center}
+  .r{color:#93c5fd}.a{color:#fdba74}.c{color:#86efac}.i{color:#c7d2fe}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .step{position:relative}
+  .step:after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .step:last-child:after{content:""}
+  .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .tab{cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+  .tab.active{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#0b1020;border:none;font-weight:700}
+  .panel{display:none}
+  .panel.active{display:block}
+  .note{color:var(--muted);font-size:13px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:1000px){.flow{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🚦 MyNets 2.0 – Incident Communication Flows</h1>
+    <div class="subtitle">Three standardized flows for Floorcoach operations. Open in Visual Studio. No external libraries.</div>
+    <span class="pill">Version 1.2 · 2025-11-19</span>
+  </header>
+
+  <section class="card">
+    <h2>Choose flow</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="flow1">Flow 1 · Full: Banner + Voice Bot + Netta</button>
+      <button class="tab" data-tab="flow2">Flow 2 · Bots-only: Voice Bot + Netta (no MyNets banner)</button>
+      <button class="tab" data-tab="flow3">Flow 3 · Banner-only: MyNets 2.0 portal/data load issues</button>
+    </div>
+    <p class="note">Tip: Click the buttons to switch between flows. Print to PDF from your browser if needed.</p>
+  </section>
+
+  <!-- FLOW 1: FULL -->
+  <section id="flow1" class="panel active">
+    <div class="card">
+      <h2>🔎 Scenario</h2>
+      <p>Customer calls about issues in <b>MyNets 2.0</b>. Agent confirms missing data and contacts Floorcoach. Floorcoach validates multi‑country scope (DK/NO/FI/SE/Baltics). Decision: <b>publish banner</b> on MyNets 2.0 and activate <b>Voice Bot & Netta</b>. Floorcoach creates a <b>ServiceNow incident</b> and escalates via <b>ITBS</b> or <b>Hanna/Lymae</b>. ITBS updates Nets website; <b>stakeholders & Voice Bot</b> notified (via <b>Mikkel Gjessing</b>). After resolution: remove banner and communicate <b>normal operation</b> on website.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧭 RACI – Who does what</h2>
+      <div class="legend"><span><b class="r">R</b> Responsible</span><span><b class="a">A</b> Accountable</span><span><b class="c">C</b> Consulted</span><span><b class="i">I</b> Informed</span></div>
+      <div class="grid cols-5" style="margin-top:10px">
+        <div class="cell head">Activity</div>
+        <div class="cell head">Agent</div>
+        <div class="cell head">Floorcoach</div>
+        <div class="cell head">ITBS</div>
+        <div class="cell head">Hanna / Lymae / Mikkel (Bots)</div>
+
+        <div class="cell">Customer call & initial validation</div>
+        <div class="cell r">R</div><div class="cell i">I</div><div class="cell i">I</div><div class="cell i">I</div>
+
+        <div class="cell">Confirm multi-country scope</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell c">C</div>
+
+        <div class="cell">Publish MyNets banner</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Create ServiceNow incident</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Activate Voice Bot & Netta messaging</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Update Nets website</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell r">R</div><div class="cell a">A</div>
+
+        <div class="cell">Resolve, validate & remove banner</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Step-by-step</h2>
+      <div class="flow">
+        <div class="cell step"><span class="badge">1</span> Agent validates MyNets 2.0 data issue</div>
+        <div class="cell step"><span class="badge">2</span> Agent → Floorcoach (evidence, countries)</div>
+        <div class="cell step"><span class="badge">3</span> Floorcoach confirms multi-country impact</div>
+        <div class="cell step"><span class="badge">4</span> Floorcoach publishes banner (trained)</div>
+        <div class="cell step"><span class="badge">5</span> Create SNOW incident & escalate (ITBS / Hanna / Lymae)</div>
+        <div class="cell step"><span class="badge">6</span> ITBS updates website; Bots messaging via Mikkel</div>
+      </div>
+      <div class="flow" style="margin-top:12px">
+        <div class="cell step"><span class="badge">7</span> Resolver teams fix; progress in SNOW</div>
+        <div class="cell step"><span class="badge">8</span> Validate in MyNets</div>
+        <div class="cell step"><span class="badge">9</span> Remove banner; communicate normal ops</div>
+        <div class="cell step"><span class="badge">10</span> Close incident</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW 2: BOTS-ONLY -->
+  <section id="flow2" class="panel">
+    <div class="card">
+      <h2>🔎 Scenario (Bots-only)</h2>
+      <p>Network or terminal-related issues reported by multiple customers via phone. <b>MyNets banner is NOT appropriate</b> (MyNets is primarily used for settlements). Floorcoach activates <b>Voice Bot & Netta</b> to proactively inform customers, creates a <b>ServiceNow incident</b>, and escalates via <b>ITBS</b> or <b>Hanna/Lymae</b>. No MyNets banner is used in this flow.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧭 RACI – Who does what</h2>
+      <div class="legend"><span><b class="r">R</b> Responsible</span><span><b class="a">A</b> Accountable</span><span><b class="c">C</b> Consulted</span><span><b class="i">I</b> Informed</span></div>
+      <div class="grid cols-5" style="margin-top:10px">
+        <div class="cell head">Activity</div>
+        <div class="cell head">Agent</div>
+        <div class="cell head">Floorcoach</div>
+        <div class="cell head">ITBS</div>
+        <div class="cell head">Mikkel (Bots) / Hanna / Lymae</div>
+
+        <div class="cell">Identify terminal/network pattern</div>
+        <div class="cell r">R</div><div class="cell c">C</div><div class="cell i">I</div><div class="cell i">I</div>
+
+        <div class="cell">Confirm multi-customer impact</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell c">C</div>
+
+        <div class="cell">Create ServiceNow incident</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Activate Voice Bot message</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Activate Netta (chat bot) message</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Website update (if required)</div>
+        <div class="cell i">I</div><div class="cell c">C</div><div class="cell r">R</div><div class="cell a">A</div>
+
+        <div class="cell">Resolve & disable bot messages</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+      </div>
+      <p class="note">Note: This flow explicitly excludes a MyNets 2.0 banner.</p>
+    </div>
+
+    <div class="card">
+      <h2>📋 Step-by-step</h2>
+      <div class="flow">
+        <div class="cell step"><span class="badge">1</span> Agent collects evidence of terminal/network errors</div>
+        <div class="cell step"><span class="badge">2</span> Agent → Floorcoach (pattern across customers)</div>
+        <div class="cell step"><span class="badge">3</span> Floorcoach confirms scope (countries/brands)</div>
+        <div class="cell step"><span class="badge">4</span> Create SNOW incident & escalate (ITBS / Hanna / Lymae)</div>
+        <div class="cell step"><span class="badge">5</span> Activate Voice Bot announcement (via Mikkel)</div>
+        <div class="cell step"><span class="badge">6</span> Activate Netta prompt/FAQ for live chat</div>
+      </div>
+      <div class="flow" style="margin-top:12px">
+        <div class="cell step"><span class="badge">7</span> Resolver teams investigate & mitigate</div>
+        <div class="cell step"><span class="badge">8</span> Provide periodic updates in SNOW</div>
+        <div class="cell step"><span class="badge">9</span> Validate recovery with sample merchants</div>
+        <div class="cell step"><span class="badge">10</span> Disable bot messages / revert to normal scripts</div>
+        <div class="cell step"><span class="badge">11</span> Close incident after confirmation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💬 Bot message templates</h2>
+      <div class="two-col">
+        <div class="cell">
+          <h3>Voice Bot (example)</h3>
+<pre class="mono">"We are currently experiencing network issues affecting some payment terminals in DK/NO/FI/SE/Baltics.
+Our teams are investigating. If your terminal shows a network error, please retry in a few minutes.
+Reference: INC-<number>. Next update at <time>."
+</pre>
+        </div>
+        <div class="cell">
+          <h3>Netta (chat bot) prompt</h3>
+<pre class="mono">Banner: "Network issue on payment terminals – status ongoing"
+FAQ link: "Why is my terminal offline?"
+Action: "Get live updates" → links to status/incident reference
+</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW 3: BANNER-ONLY FOR MYNETS PORTAL/LOAD ISSUES -->
+  <section id="flow3" class="panel">
+    <div class="card">
+      <h2>🔎 Scenario (Banner-only · MyNets 2.0 portal/data load issues)</h2>
+      <p>Agents observe <b>portal-side issues</b> in <b>MyNets 2.0</b> (e.g., data load delays, partial/empty views, report cache lag, missing settlement reports while login succeeds). <b>Floorcoach</b> is engaged to verify the scope. Because the problem is specific to the <b>MyNets portal</b>, the priority is to <b>publish a banner on MyNets 2.0</b> to inform customers. <b>Voice Bot / Netta are not activated</b> in this flow (unless separately decided). Floorcoach creates a <b>ServiceNow incident</b> and escalates via <b>ITBS</b> or <b>Hanna/Lymae</b>. After resolution, the banner is removed and “normal operation” is communicated.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧭 RACI – Who does what</h2>
+      <div class="legend"><span><b class="r">R</b> Responsible</span><span><b class="a">A</b> Accountable</span><span><b class="c">C</b> Consulted</span><span><b class="i">I</b> Informed</span></div>
+      <div class="grid cols-5" style="margin-top:10px">
+        <div class="cell head">Activity</div>
+        <div class="cell head">Agent</div>
+        <div class="cell head">Floorcoach</div>
+        <div class="cell head">ITBS</div>
+        <div class="cell head">Hanna / Lymae</div>
+
+        <div class="cell">Detect MyNets portal/data load issue</div>
+        <div class="cell r">R</div><div class="cell i">I</div><div class="cell i">I</div><div class="cell i">I</div>
+
+        <div class="cell">Confirm scope (countries, products)</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell c">C</div>
+
+        <div class="cell">Publish banner on MyNets 2.0</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Create ServiceNow incident & escalate</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+
+        <div class="cell">Public website update (if broad)</div>
+        <div class="cell i">I</div><div class="cell c">C</div><div class="cell r">R</div><div class="cell a">A</div>
+
+        <div class="cell">Resolve & remove banner</div>
+        <div class="cell i">I</div><div class="cell r">R</div><div class="cell c">C</div><div class="cell a">A</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Step-by-step</h2>
+      <div class="flow">
+        <div class="cell step"><span class="badge">1</span> Agent observes MyNets 2.0 anomalies (load delay, empty views, missing reports)</div>
+        <div class="cell step"><span class="badge">2</span> Agent → Floorcoach with evidence (screenshots, merchants, countries)</div>
+        <div class="cell step"><span class="badge">3</span> Floorcoach validates portal-side issue (not terminal/network)</div>
+        <div class="cell step"><span class="badge">4</span> <b>Publish MyNets banner</b> (trained Floorcoach)</div>
+        <div class="cell step"><span class="badge">5</span> Create <b>ServiceNow incident</b> & escalate (ITBS / Hanna / Lymae)</div>
+        <div class="cell step"><span class="badge">6</span> Resolver teams investigate; updates logged in SNOW</div>
+      </div>
+      <div class="flow" style="margin-top:12px">
+        <div class="cell step"><span class="badge">7</span> Validate fix (sample merchants, cross-country check)</div>
+        <div class="cell step"><span class="badge">8</span> Remove banner; communicate normal operation on website (if used)</div>
+        <div class="cell step"><span class="badge">9</span> Close incident after confirmation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📢 MyNets 2.0 Banner – content template</h2>
+      <div class="two-col">
+        <div class="cell">
+          <h3>When to use</h3>
+          <ul>
+            <li>Portal-side data load delays or missing data</li>
+            <li>Report/cache lag causing empty/partial views</li>
+            <li>Known issues with settlement visibility inside MyNets</li>
+          </ul>
+        </div>
+        <div class="cell">
+<pre class="mono">Title: MyNets 2.0 – Data loading issue
+Impact: Some customers may experience delayed or missing data in views/reports
+Scope: &lt;countries / products&gt;
+Status: Investigating
+ETA: &lt;time or TBA&gt;
+Next update: &lt;time&gt;
+Ref: INC-&lt;number&gt;</pre>
+        </div>
+      </div>
+      <p class="note">Bots (Voice Bot / Netta) are typically <b>not</b> part of this flow unless explicitly decided by management.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  }));
+</script>
+</body>
+</html>
